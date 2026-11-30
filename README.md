@@ -145,15 +145,11 @@ PONG
 ## Architecture
 
 ```mermaid
-flowchart LR
-    A["Your app<br/>CLI · bot · website · script"] -->|"POST JSON"| B["api.binjie.fun<br/>/api/generateStream"]
+graph LR
+    A["Your app"] -->|"POST JSON"| B["Chat9 API"]
     B --> C["Chat9 model"]
     C -->|"plain text"| B
-    B -->|"plain text or chunks"| A
-
-    style A fill:#0ea5e9,color:#fff,stroke:#0284c7
-    style B fill:#8b5cf6,color:#fff,stroke:#7c3aed
-    style C fill:#22c55e,color:#fff,stroke:#16a34a
+    B -->|"response"| A
 ```
 
 ### Request Lifecycle
@@ -161,15 +157,15 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     participant C as Client
-    participant A as api.binjie.fun
-    participant M as Chat9 Model
+    participant A as Chat9 API
+    participant M as Model
 
-    C->>A: POST /api/generateStream
-    Note right of C: Origin + Referer = chat9.yqcloud.top
-    A->>M: prompt, system, network
+    C->>A: POST JSON
+    Note right of C: Origin and Referer headers
+    A->>M: prompt and system
     M-->>A: generated answer
     A-->>C: plain text
-    Note right of C: chunked when stream=true
+    Note right of C: chunked when stream is true
 ```
 
 ## Endpoint
