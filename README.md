@@ -37,7 +37,7 @@
 
 ## Table of Contents
 
-<details open>
+<details>
 <summary><b>Expand / collapse</b></summary>
 
 - [What is Chat9?](#what-is-chat9)
@@ -312,7 +312,8 @@ print it. If you need a structured format, wrap it yourself:
 
 ## Examples
 
-### cURL — non-streaming
+<details>
+<summary><b>cURL — non-streaming</b></summary>
 
 ```bash
 curl -sS -m 120 -X POST 'https://api.binjie.fun/api/generateStream' \
@@ -326,7 +327,10 @@ curl -sS -m 120 -X POST 'https://api.binjie.fun/api/generateStream' \
 PONG
 ```
 
-### cURL — streaming
+</details>
+
+<details>
+<summary><b>cURL — streaming</b></summary>
 
 Use `-N` to disable buffering and print chunks as they arrive.
 
@@ -342,7 +346,10 @@ curl -sS -N -m 120 -X POST 'https://api.binjie.fun/api/generateStream' \
 1, 2, 3, 4, 5.
 ```
 
-### cURL — system prompt
+</details>
+
+<details>
+<summary><b>cURL — system prompt</b></summary>
 
 ```bash
 curl -sS -m 120 -X POST 'https://api.binjie.fun/api/generateStream' \
@@ -352,7 +359,10 @@ curl -sS -m 120 -X POST 'https://api.binjie.fun/api/generateStream' \
   -d '{"prompt":"Explain recursion in one sentence.","userId":"#/chat/1795677000000","network":false,"system":"You are a patient programming tutor.","withoutContext":true,"stream":false}'
 ```
 
-### cURL — save the answer to a file
+</details>
+
+<details>
+<summary><b>cURL — save the answer to a file</b></summary>
 
 ```bash
 curl -sS -m 120 -o answer.txt -X POST 'https://api.binjie.fun/api/generateStream' \
@@ -364,7 +374,10 @@ curl -sS -m 120 -o answer.txt -X POST 'https://api.binjie.fun/api/generateStream
 cat answer.txt
 ```
 
-### Python — requests
+</details>
+
+<details>
+<summary><b>Python — requests</b></summary>
 
 ```python
 import requests
@@ -395,7 +408,10 @@ r.raise_for_status()
 print(r.text)
 ```
 
-### Python — streaming
+</details>
+
+<details>
+<summary><b>Python — streaming</b></summary>
 
 ```python
 import requests
@@ -428,7 +444,10 @@ with requests.post(
             print(chunk, end="", flush=True)
 ```
 
-### Python — reusable client
+</details>
+
+<details>
+<summary><b>Python — reusable client</b></summary>
 
 ```python
 import time
@@ -488,7 +507,10 @@ bot = Chat9(system="Be concise.")
 print(bot.ask("What is a REST API?"))
 ```
 
-### JavaScript — fetch
+</details>
+
+<details>
+<summary><b>JavaScript — fetch</b></summary>
 
 ```javascript
 const res = await fetch("https://api.binjie.fun/api/generateStream", {
@@ -511,7 +533,10 @@ const res = await fetch("https://api.binjie.fun/api/generateStream", {
 console.log(await res.text());
 ```
 
-### JavaScript — read a stream
+</details>
+
+<details>
+<summary><b>JavaScript — read a stream</b></summary>
 
 ```javascript
 const res = await fetch("https://api.binjie.fun/api/generateStream", {
@@ -541,7 +566,10 @@ while (true) {
 }
 ```
 
-### Node.js — CLI
+</details>
+
+<details>
+<summary><b>Node.js — CLI</b></summary>
 
 `chat9.mjs`:
 
@@ -572,7 +600,10 @@ console.log(await res.text());
 node chat9.mjs "Explain DNS in one sentence"
 ```
 
-### Bash — reusable function
+</details>
+
+<details>
+<summary><b>Bash — reusable function</b></summary>
 
 Add to `~/.bashrc`:
 
@@ -590,7 +621,10 @@ chat9() {
 chat9 "Give me three names for a coffee shop"
 ```
 
-### Go — minimal client
+</details>
+
+<details>
+<summary><b>Go — minimal client</b></summary>
 
 ```go
 package main
@@ -628,7 +662,10 @@ func main() {
 }
 ```
 
-### PHP — minimal client
+</details>
+
+<details>
+<summary><b>PHP — minimal client</b></summary>
 
 ```php
 <?php
@@ -660,9 +697,14 @@ curl_close($ch);
 echo $answer;
 ```
 
+</details>
+
 ## Advanced Client
 
 A robust TypeScript client with timeouts, retries, and streaming support:
+
+<details>
+<summary><b>Show the TypeScript client</b></summary>
 
 ```ts
 type Chat9Options = {
@@ -766,6 +808,8 @@ for await (const chunk of bot.stream("Count from 1 to 5.")) {
   process.stdout.write(chunk);
 }
 ```
+
+</details>
 
 ## Use Cases
 
@@ -899,7 +943,8 @@ kiosks, and accessibility tools.
 
 ## Integration Recipes
 
-### Telegram bot (Python)
+<details>
+<summary><b>Telegram bot (Python)</b></summary>
 
 ```python
 import requests
@@ -962,7 +1007,10 @@ if __name__ == "__main__":
     poll()
 ```
 
-### Local proxy (Flask)
+</details>
+
+<details>
+<summary><b>Local proxy (Flask)</b></summary>
 
 A small proxy keeps the browser request simple and lets you add caching, rate
 limits, or logging.
@@ -1012,7 +1060,10 @@ curl -sS -X POST http://localhost:5000/api/chat \
   -d '{"prompt":"Say hello"}'
 ```
 
-### GitHub Actions step
+</details>
+
+<details>
+<summary><b>GitHub Actions step</b></summary>
 
 ```yaml
 - name: Generate release summary with Chat9
@@ -1025,7 +1076,10 @@ curl -sS -X POST http://localhost:5000/api/chat \
     echo "$SUMMARY"
 ```
 
-### n8n / Make / Zapier
+</details>
+
+<details>
+<summary><b>n8n / Make / Zapier</b></summary>
 
 Use an HTTP Request node with:
 
@@ -1036,6 +1090,8 @@ Use an HTTP Request node with:
 - **Body:** JSON with `prompt` and `userId`
 
 Map the plain-text response into the next node.
+
+</details>
 
 ## Advanced Prompt Patterns
 
